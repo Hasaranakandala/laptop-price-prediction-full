@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-compatible" coontent="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title> Predictor</title>
+  <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+  background: #1e1e2f; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+
+.wrapper {
+  background: #2c2c3e; /* dark card */
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 550px;
+  transition: all 0.3s ease;
+}
+
+.wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputclass, .inputfield {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #aaa;
+}
+
+
+.input, select {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #3b3b55; 
+  color: #fff;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.input:focus, select:focus {
+  outline: 2px solid #007bff;
+  background: #454569;
+}
+
+select {
+  height: 45px;
+}
+
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #007bff;
+  cursor: pointer;
+}
+
+
+.btn {
+  padding: 12px;
+  background: linear-gradient(90deg, #007bff, #00d4ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.4s;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,123,255,0.6);
+}
+
+
+.customfield, .custom_select {
+  position: relative;
+}
+
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 30px 20px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+}
+.checkbox-row {
+  display: flex;
+  gap: 300px;      
+  align-items: center;
+  
+  
+
+}
+
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;        
+  color: #aaa;     
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #007bff;
+}
+.a{
+  margin-left: 18px;
+}
+.b{
+  margin-right: 18px;
+}
+.pred{
+ text-align: center;
+ font-size: 16px;
+ color:white;
+ font-weight: 600;
+
+ margin-top: 30px;
+ width:400px;
+ margin-inline: auto;
+ 
+
+}
+
+  </style>
+  
+
+</head>
+<div class="wrapper">
+<div class="title">
+  Laptop Price Predictor
+</div>
+<form action="/" method="POST">
+<div class="inputclass">
+<label for="ram"> Ram GB</label>
+<input type="text" class="input" name="ram" required>
+
+
+</div>
+<div class="inputclass">
+<label for="weight"> Weight (kg)</label>
+<input type="text" class="input" name="weight" required>
+
+
+
+
+</div>
+<div class="checkbox-row">
+<div class="inputclass ">
+<label for="touchscreen"> TouchScreen</label>
+<input type="checkbox"  name="touchscreen" value="yes">
+
+
+</div>
+<div class="inputclass">
+<label for="ips"> Ips</label>
+<input type="checkbox" name="ips" value="yes">
+
+
+</div>
+</div>
+<div class="inputfield">
+<label for="company">Company</label>
+<div class="customfield">
+<select name="company" id="company">
+<option value="" selected hidden>Select </option>
+<option value="acer" >Acer</option>
+<option value="apple" >Apple</option>
+<option value="asus" >Asus</option>
+<option value="dell" >Dell</option>
+<option value="hp" >Hp</option>
+<option value="lenovo" >Lenovo</option>
+<option value="msi" >Msi</option>
+<option value="toshiba" >Toshiba</option>
+<option value="other" >Other</option>
+
+
+</select>
+
+
+
+</div>
+
+
+</div>
+
+<div class="inputfield">
+<label for="typename">TypeName</label>
+<div class="custom_select">
+<select name="typename" id="typename">
+<option value="" selected hidden>Select </option>
+<option value="2in1convertible" >2 in 1 Convertible</option>
+<option value="gaming" >Gaming</option>
+<option value="netbook" >Netbook</option>
+<option value="notebook" >Notebook</option>
+<option value="ultrabook" >Ultrabook</option>
+<option value="workstation" >WorkStation</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+</div>
+
+
+<div class="inputfield">
+<label for="opsys">OperatingSystem</label>
+<div class="custom_select">
+<select name="opsys" id="opsys">
+<option value="" selected hidden>Select </option>
+<option value="Linux" >Linux</option>
+<option value="mac" >Mac</option>
+<option value="windows" >Windows</option>
+<option value="other" >Other</option>
+
+
+
+
+</select>
+
+
+
+</div>
+
+
+</div>
+
+
+<div class="inputfield">
+<label for="opsys">CPU</label>
+<div class="custom_select">
+<select name="cpuname" id="cpuname">
+<option value="" selected hidden>Select </option>
+<option value="intelcorei3" >Intel Core i3</option>
+<option value="intelcorei5" >Intel Core i5</option>
+<option value="intelcorei7" >Intel Core i7</option>
+<option value="amd" >AMD</option>
+<option value="other" >Other</option>
+
+
+
+
+</select>
+
+
+
+</div>
+
+
+</div>
+
+
+<div class="inputfield">
+<label for="gpuname">GPU</label>
+<div class="custom_select">
+<select name="gpuname" id=""gpuname>
+<option value="" selected hidden>Select </option>
+<option value="intel" >Intel</option>
+<option value="amd" >AMD</option>
+<option value="nvidea" >Nvidia</option>
+
+
+
+
+</select>
+
+
+
+</div>
+
+
+</div>
+<div class="inputfield">
+<input type="submit" class="btn"  value="predict price">
+
+
+</div>
+
+
+
+
+
+
+
+</form>
+<div class="pred">
+  {% if pred %}
+    <p> Estimated Price: LKR   {{ pred[0] }}</p>
+  {% endif %}
+</div>
+
+</div>
+
+<body>
+
+
+</body>
+
+</html>
